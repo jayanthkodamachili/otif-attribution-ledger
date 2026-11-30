@@ -1,0 +1,34 @@
+# Policy configuration for otif-attribution-ledger.
+# All SLA grace windows, chargeback rates, and scorecard alert thresholds live here.
+
+seed: 20261203
+
+network:
+  num_pos: 50000
+  num_suppliers: 24
+  num_carriers: 8
+  num_dcs: 6
+  start_date: "2025-01-01"
+  horizon_days: 365
+
+sla:
+  # Grace tolerances in hours before a hop is flagged as an SLA breach
+  dispatch_grace_hours: 1.0
+  carrier_grace_hours: 2.0
+  dock_grace_hours: 2.0
+  # Minimum fill ratio (qty_received / qty_ordered) to pass In-Full
+  in_full_min_ratio: 0.98
+
+chargeback:
+  # Percentage of PO value billed as an OTIF compliance chargeback per miss
+  penalty_rate_pct: 3.0
+  # Flat administrative fee per non-compliant PO
+  flat_fee_usd: 150.0
+  # Policy for compound multi-cause misses: "strict_supplier", "proportional", or "exclude"
+  compound_policy: "proportional"
+
+scorecard:
+  # Bottom-quartile probation cutoff (rank > num_suppliers * (1 - probation_quartile))
+  probation_quartile: 0.25
+  # Misattribution alert threshold (% of dock OTIF misses caused solely by carrier/dock)
+  misattribution_alert_pct: 15.0

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="55%" stop-color="#1c2541"/>
+      <stop offset="100%" stop-color="#0f2937"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="250" rx="14" fill="url(#bgGrad)"/>
+  <rect x="2" y="2" width="1196" height="246" rx="12" fill="none" stroke="#334155" stroke-width="2"/>
+  <g opacity="0.28" stroke="#34d399" stroke-width="2" fill="none">
+    <line x1="780" y1="75" x2="900" y2="75"/>
+    <line x1="900" y1="75" x2="1020" y2="125"/>
+    <line x1="780" y1="175" x2="900" y2="175"/>
+    <line x1="900" y1="175" x2="1020" y2="125"/>
+    <line x1="1020" y1="125" x2="1140" y2="125"/>
+    <circle cx="780" cy="75" r="7" fill="#34d399"/>
+    <circle cx="780" cy="175" r="7" fill="#f87171"/>
+    <circle cx="1020" cy="125" r="9" fill="#fbbf24"/>
+    <circle cx="1140" cy="125" r="8" fill="#38bdf8"/>
+  </g>
+  <text x="56" y="64" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#94a3b8" letter-spacing="2">SUPPLIER PERFORMANCE &amp; LOGISTICS ROOT-CAUSE ATTRIBUTION</text>
+  <text x="56" y="128" font-family="DejaVu Sans, Arial, sans-serif" font-size="48" font-weight="800" fill="url(#titleGrad)">otif-attribution-ledger</text>
+  <text x="56" y="172" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#e2e8f0">Separating supplier dispatch misses from carrier dwell and DC dock backlogs</text>
+  <text x="56" y="202" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#94a3b8">across 50,000 purchase orders with ANSI SQL DENSE_RANK scorecards.</text>
+</svg>

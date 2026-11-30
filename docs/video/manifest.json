@@ -1,0 +1,16 @@
+{
+  "segments": [
+    {
+      "title": "Default 50k POs: 54.12% wrongful blame ($2.95M), triggers exit code 2",
+      "command": "python3 -m otif_attribution_ledger.cli audit --policy config/default_policy.yaml",
+      "exit_code": 2,
+      "wall_time_sec": 0.997
+    },
+    {
+      "title": "Zero carrier/DC disruption baseline: 0.00% wrongful blame, exit code 0",
+      "command": "python3 -m otif_attribution_ledger.cli audit --policy config/default_policy.yaml --carrier-scale 0.0",
+      "exit_code": 0,
+      "wall_time_sec": 1.009
+    }
+  ]
+}

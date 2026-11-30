@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>otif-attribution-ledger | Interactive Audit Explorer</title>
+  <style>
+    :root {
+      --bg: #0b132b; --card: #1c2541; --border: #334155; --text: #e2e8f0;
+      --muted: #94a3b8; --green: #34d399; --blue: #38bdf8; --red: #f87171; --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; color: var(--green); }
+    .lead { color: var(--muted); max-width: 840px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 24px 0; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-size: 1.55rem; font-weight: 700; margin-top: 6px; }
+    .bad { color: var(--red); } .good { color: var(--green); } .warn { color: var(--amber); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; }
+    .tab {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .tab.active { background: var(--green); color: #0b132b; border-color: var(--green); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    input[type="text"] {
+      background: #0b132b; color: var(--text); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 6px;
+    }
+    footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
+    a { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>otif-attribution-ledger</h1>
+      <p class="lead">
+        An On-Time In-Full (OTIF) pass/fail flag at the receiving dock is symmetric across upstream
+        causes, so it cannot separate a supplier late-dispatch failure from a carrier transit delay
+        or a warehouse receiving backlog.
+      </p>
+    </header>
+
+    <section class="grid" id="kpi-grid"></section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="exp1">Exp 1: Misattribution Audit</button>
+      <button class="tab" data-tab="exp2">Exp 2: Vendor Rank Reversals</button>
+      <button class="tab" data-tab="exp3">Exp 3: Compound-Blame Policies</button>
+    </div>
+
+    <section class="panel" id="panel-content"></section>
+
+    <footer>
+      Generated offline from <code>docs/metrics.json</code> and <code>docs/experiments/*.json</code>.
+      Reproduce with <code>make verify</code>.
+      <a href="https://github.com/jayanthkodamachili/otif-attribution-ledger">View repository on GitHub</a>.
+    </footer>
+  </div>
+
+  <script>
+    const DATA = __EMBEDDED_JSON__;
+    const fmtUsd = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function renderKpis() {
+      const m = DATA.metrics;
+      const items = [
+        { label: "Wrongful Blame Share", val: m.wrongful_misattribution_pct + "%", cls: "bad" },
+        { label: "Wrongful Chargebacks", val: fmtUsd(m.wrongful_chargeback_usd), cls: "bad" },
+        { label: "Ambiguous Compound Misses", val: m.compound_miss_share_pct + "% (" + m.compound_multi_cause_misses.toLocaleString() + " POs)", cls: "warn" },
+        { label: "Masked Late Suppliers", val: m.masked_supplier_breaches.toLocaleString() + " POs", cls: "warn" },
+        { label: "Rank Reversals", val: m.suppliers_rank_changed + " / " + m.total_suppliers + " (max " + m.max_rank_jump + ")", cls: "good" }
+      ];
+      document.getElementById("kpi-grid").innerHTML = items.map(i => `
+        <div class="kpi"><div class="kpi-label">${i.label}</div><div class="kpi-val ${i.cls}">${i.val}</div></div>`).join("");
+    }
+
+    function renderExp1() {
+      const e = DATA.e1;
+      const tot = e.total_dock_misses;
+      const pct = (n) => (100 * n / tot).toFixed(2) + "%";
+      return `
+        <h2>Experiment 1: Causal Partition of ${tot.toLocaleString()} Dock OTIF Misses (${e.total_pos.toLocaleString()} POs)</h2>
+        <table>
+          <thead><tr><th>Root Cause</th><th class="num">PO Count</th><th class="num">Share of Misses</th><th>Attribution Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>supplier_only</code></td><td class="num">${e.supplier_only_misses.toLocaleString()}</td><td class="num">${pct(e.supplier_only_misses)}</td><td>Legitimate supplier breach</td></tr>
+            <tr><td><code>carrier_only</code></td><td class="num bad">${e.carrier_only_misses.toLocaleString()}</td><td class="num bad">${pct(e.carrier_only_misses)}</td><td class="bad">Wrongfully billed to supplier</td></tr>
+            <tr><td><code>dock_backlog_only</code></td><td class="num bad">${e.dock_backlog_only_misses.toLocaleString()}</td><td class="num bad">${pct(e.dock_backlog_only_misses)}</td><td class="bad">Wrongfully billed to supplier</td></tr>
+            <tr><td><code>compound_multi_cause</code></td><td class="num warn">${e.compound_multi_cause_misses.toLocaleString()}</td><td class="num warn">${pct(e.compound_multi_cause_misses)}</td><td class="warn">Ambiguous: requires contract policy</td></tr>
+          </tbody>
+        </table>`;
+    }
+
+    function renderExp2(q = "") {
+      const sc = DATA.e2.scorecard.filter(r =>
+        r.supplier_name.toLowerCase().includes(q.toLowerCase()) ||
+        r.profile.toLowerCase().includes(q.toLowerCase())
+      );
+      const rows = sc.map(r => `
+        <tr>
+          <td>${r.supplier_name}</td>
+          <td><code>${r.profile}</code></td>
+          <td class="num">${r.raw_dock_otif_pct}%</td>
+          <td class="num">${r.causal_supplier_otif_pct}%</td>
+          <td class="num">#${r.raw_rank}</td>
+          <td class="num">#${r.causal_rank}</td>
+          <td class="num ${r.rank_delta > 0 ? 'good' : (r.rank_delta < 0 ? 'bad' : '')}">${r.rank_delta > 0 ? '+' : ''}${r.rank_delta}</td>
+          <td class="num">${fmtUsd(r.wrongful_chargeback_usd)}</td>
+        </tr>`).join("");
+      return `
+        <h2>Experiment 2: Vendor Scorecard Rank Reversals (Raw Dock vs. Causal Supplier OTIF)</h2>
+        <div style="margin-bottom:12px;">
+          <label for="sup-filter">Filter vendor or profile: </label>
+          <input id="sup-filter" type="text" value="${q}" placeholder="e.g. cursed, sloppy..." />
+        </div>
+        <table>
+          <thead><tr><th>Vendor</th><th>Profile</th><th class="num">Raw OTIF</th><th class="num">Causal OTIF</th><th class="num">Raw Rank</th><th class="num">Causal Rank</th><th class="num">Shift</th><th class="num">Wrongful $</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function renderExp3() {
+      const rows = DATA.e3.policies.map(p => `
+        <tr>
+          <td><code>${p.compound_policy}</code></td>
+          <td class="num">${fmtUsd(p.raw_chargeback_usd)}</td>
+          <td class="num">${fmtUsd(p.attributed_chargeback_usd)}</td>
+          <td class="num good">${fmtUsd(p.chargeback_reduction_usd)}</td>
+        </tr>`).join("");
+      return `
+        <h2>Experiment 3: Compound-Blame Policy Sensitivity (Disputed Band: ${fmtUsd(DATA.e3.compound_disputed_band_usd)})</h2>
+        <table>
+          <thead><tr><th>Compound Policy</th><th class="num">Raw Chargeback</th><th class="num">Attributed Chargeback</th><th class="num">Supplier Relief</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function showTab(name) {
+      const el = document.getElementById("panel-content");
+      if (name === "exp1") el.innerHTML = renderExp1();
+      if (name === "exp2") {
+        el.innerHTML = renderExp2();
+        document.getElementById("sup-filter").addEventListener("input", (ev) => {
+          const val = ev.target.value;
+          el.innerHTML = renderExp2(val);
+          const inp = document.getElementById("sup-filter");
+          inp.focus();
+          inp.setSelectionRange(val.length, val.length);
+        });
+      }
+      if (name === "exp3") el.innerHTML = renderExp3();
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        showTab(btn.dataset.tab);
+      });
+    });
+
+    renderKpis();
+    showTab("exp1");
+  </script>
+</body>
+</html>

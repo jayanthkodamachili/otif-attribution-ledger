@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="340" viewBox="0 0 1080 340">
+  <rect width="1080" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Architecture: Multi-Hop PO Ledger to Causal SQL OTIF Scorecard Audit</text>
+
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="32" y="76" width="215" height="92" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="139" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">1. 50,000-PO Ledger</text>
+    <text x="139" y="128" text-anchor="middle" font-size="11" fill="#334155">24 suppliers, 8 carriers, 6 DCs</text>
+    <text x="139" y="146" text-anchor="middle" font-size="11" fill="#334155">3-hop SLA timestamps</text>
+
+    <rect x="288" y="76" width="235" height="92" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="405" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">2. Causal SQL Attribution</text>
+    <text x="405" y="128" text-anchor="middle" font-size="11" fill="#334155">sql/otif_attribution.sql</text>
+    <text x="405" y="146" text-anchor="middle" font-size="11" fill="#334155">6 mutually exclusive states</text>
+
+    <rect x="564" y="76" width="230" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="679" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">3. Scorecard Window SQL</text>
+    <text x="679" y="128" text-anchor="middle" font-size="11" fill="#334155">DENSE_RANK() raw vs. causal</text>
+    <text x="679" y="146" text-anchor="middle" font-size="11" fill="#334155">Probation reversals &amp; $</text>
+
+    <rect x="834" y="76" width="214" height="92" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="941" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">4. Compound Policy</text>
+    <text x="941" y="128" text-anchor="middle" font-size="11" fill="#334155">exclude / proportional / strict</text>
+    <text x="941" y="146" text-anchor="middle" font-size="11" fill="#334155">CLI alert exit code 2</text>
+
+    <rect x="288" y="218" width="506" height="86" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+    <text x="541" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">5. Receipts, Hygiene &amp; GitHub Pages Explorer</text>
+    <text x="541" y="270" text-anchor="middle" font-size="11" fill="#334155">collect_metrics.py -&gt; docs/metrics.json -&gt; check_numbers.py (README-strict)</text>
+    <text x="541" y="288" text-anchor="middle" font-size="11" fill="#334155">Interactive vendor rank-reversal table at docs/index.html</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <line x1="247" y1="122" x2="282" y2="122"/>
+    <line x1="523" y1="122" x2="558" y2="122"/>
+    <line x1="794" y1="122" x2="828" y2="122"/>
+    <path d="M 941 168 L 941 261 L 800 261"/>
+  </g>
+</svg>

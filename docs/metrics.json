@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "tests_total": 72,
+    "coverage_line_pct": 98.65,
+    "total_pos": 50000,
+    "raw_dock_otif_pct": 77.74,
+    "total_dock_misses": 11131,
+    "supplier_only_misses": 3729,
+    "carrier_only_misses": 3588,
+    "dock_backlog_only_misses": 2436,
+    "compound_multi_cause_misses": 1378,
+    "masked_supplier_breaches": 1811,
+    "wrongful_misattribution_pct": 54.12,
+    "compound_miss_share_pct": 12.38,
+    "raw_chargeback_usd": 5439823.21,
+    "wrongful_chargeback_usd": 2949354.42,
+    "attributed_chargeback_usd": 1966119.83,
+    "suppliers_rank_changed": 24,
+    "total_suppliers": 24,
+    "max_rank_jump": 21,
+    "wrongful_probation_escaped": 5,
+    "compound_disputed_band_usd": 663865.58,
+    "cursed_raw_otif_pct": 65.17,
+    "cursed_causal_otif_pct": 96.29,
+    "sloppy_masked_breaches": 737
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests",
+      "{} property tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage",
+      "{}% coverage"
+    ],
+    "total_pos": [
+      "{:,} purchase orders",
+      "{:,}-PO"
+    ],
+    "total_dock_misses": [
+      "{:,} Dock OTIF misses",
+      "{:,} misses"
+    ],
+    "wrongful_misattribution_pct": [
+      "{}% of all",
+      "{}% wrongful"
+    ],
+    "compound_miss_share_pct": [
+      "{}% of misses",
+      "{}% compound"
+    ],
+    "compound_multi_cause_misses": [
+      "{:,} POs"
+    ],
+    "masked_supplier_breaches": [
+      "{:,} supplier dispatch breaches",
+      "{:,} masked"
+    ],
+    "wrongful_chargeback_usd": [
+      "${:,.2f} in wrongful",
+      "${:,.2f}"
+    ],
+    "compound_disputed_band_usd": [
+      "${:,.2f} disputed",
+      "${:,.2f}"
+    ],
+    "suppliers_rank_changed": [
+      "{} of 24 suppliers",
+      "{}/24"
+    ],
+    "max_rank_jump": [
+      "{} spots"
+    ],
+    "wrongful_probation_escaped": [
+      "{} of 6 bottom-quartile",
+      "{} escaped"
+    ],
+    "cursed_causal_otif_pct": [
+      "{}% causal"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-multi-hop-sla-attribution-and-compound-misses.md",
+    "docs/adr/ADR-002-ansi-sql-window-ranking-and-offline-ledger.md",
+    "docs/adr/ADR-003-measurement-boundaries-and-missing-edi-timestamps.md"
+  ],
+  "note": "Every value is produced by running the test suite and deterministic experiments."
+}

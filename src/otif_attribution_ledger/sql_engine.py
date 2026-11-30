@@ -143,7 +143,9 @@ def run_sql_attribution_audit(
     n_sup = len(scorecard)
     probation_cutoff = int(round(n_sup * (1.0 - config.scorecard.probation_quartile)))
     raw_probation = set(scorecard.loc[scorecard["raw_rank"] > probation_cutoff, "supplier_id"])
-    causal_probation = set(scorecard.loc[scorecard["causal_rank"] > probation_cutoff, "supplier_id"])
+    causal_probation = set(
+        scorecard.loc[scorecard["causal_rank"] > probation_cutoff, "supplier_id"]
+    )
 
     summary = {
         "total_pos": total_pos,

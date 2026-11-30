@@ -1,0 +1,24 @@
+{
+  "experiment": "exp3_compound_blame_sensitivity",
+  "compound_disputed_band_usd": 663865.58,
+  "policies": [
+    {
+      "compound_policy": "exclude",
+      "raw_chargeback_usd": 5439823.21,
+      "attributed_chargeback_usd": 1826603.21,
+      "chargeback_reduction_usd": 3613220.0
+    },
+    {
+      "compound_policy": "proportional",
+      "raw_chargeback_usd": 5439823.21,
+      "attributed_chargeback_usd": 1966119.83,
+      "chargeback_reduction_usd": 3473703.38
+    },
+    {
+      "compound_policy": "strict_supplier",
+      "raw_chargeback_usd": 5439823.21,
+      "attributed_chargeback_usd": 2490468.79,
+      "chargeback_reduction_usd": 2949354.42
+    }
+  ]
+}

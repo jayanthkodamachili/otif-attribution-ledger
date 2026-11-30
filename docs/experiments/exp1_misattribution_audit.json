@@ -1,0 +1,22 @@
+{
+  "experiment": "exp1_misattribution_audit",
+  "total_pos": 50000,
+  "raw_dock_otif_pct": 77.74,
+  "total_dock_misses": 11131,
+  "supplier_only_misses": 3729,
+  "carrier_only_misses": 3588,
+  "dock_backlog_only_misses": 2436,
+  "compound_multi_cause_misses": 1378,
+  "masked_supplier_breaches": 1811,
+  "wrongful_misattribution_pct": 54.12,
+  "compound_miss_share_pct": 12.38,
+  "raw_chargeback_usd": 5439823.21,
+  "wrongful_chargeback_usd": 2949354.42,
+  "attributed_chargeback_usd": 1966119.83,
+  "compound_policy": "proportional",
+  "suppliers_rank_changed": 24,
+  "max_rank_jump": 21,
+  "wrongful_probation_escaped": 5,
+  "newly_exposed_probation": 5,
+  "total_suppliers": 24
+}
